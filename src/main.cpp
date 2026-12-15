@@ -1,5 +1,6 @@
 #include "mnist.h"
 #include <iostream>
+#include "classifier.h"
 
 int main(){
     std::vector<Sample> train;
@@ -18,4 +19,10 @@ int main(){
 
     std::cout << "train: " << train.size() << "\n";
     std::cout << "test: " << test.size() << "\n";
+	
+	std::cout << "same: " << distance(train[0], train[0]) << "\n";
+	std::cout << "different: " << distance(train[0], train[1]) << "\n";
+	
+	double acc = testAccuracy(test, train, 1000);
+	std::cout << "accuracy: " << acc * 100 << "%\n";
 }
