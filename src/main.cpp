@@ -25,4 +25,10 @@ int main(){
 	
 	double acc = testAccuracy(test, train, 1000);
 	std::cout << "accuracy: " << acc * 100 << "%\n";
+	
+	float drawing[784];
+	for (int i = 0; i < 784; i++) {
+		drawing[i] = test[0].pixels[i] / 255.0f;
+	}
+	std::cout << "classify says: " << classify(drawing, train) << "\n";
 }

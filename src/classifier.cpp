@@ -74,3 +74,14 @@ double testAccuracy(const std::vector <Sample>& test, const std::vector<Sample>&
 	
 	return accuracy;
 }
+
+
+int classify(const float pixels[784], const std::vector<Sample>& train) {
+    Sample s;
+
+    for (int i = 0; i < 784; i++) {
+        s.pixels[i] = (unsigned char)(pixels[i] * 255);
+    }
+
+    return classifyKnn3(s, train);
+}
