@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="DigitRecogniser.vcxproj" Id="dcedcc03-8f8f-45b2-80d9-85569759b2be" />
+</Solution>
