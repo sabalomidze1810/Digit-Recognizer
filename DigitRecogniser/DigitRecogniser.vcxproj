@@ -142,11 +142,15 @@
     <None Include="packages.config" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="..\src\classifier.h" />
+    <ClInclude Include="..\src\mnist.h" />
     <ClInclude Include="..\src\preprocess.h" />
     <ClInclude Include="..\src\ui.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="..\src\classifier.cpp" />
     <ClCompile Include="..\src\main.cpp" />
+    <ClCompile Include="..\src\mnist.cpp" />
     <ClCompile Include="..\src\preprocess.cpp" />
     <ClCompile Include="..\src\ui.cpp" />
   </ItemGroup>

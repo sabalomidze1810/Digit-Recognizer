@@ -1,13 +1,12 @@
+#include <vector>
+#include "mnist.h"
+#include "classifier.h"
 #include "raylib.h"
 #include "preprocess.h"
 #include "ui.h"
 
-
 // ---- App state (required topic: enums) ----
 enum AppState { DRAWING, SHOWING_RESULT };
-
-// ---- Fake classify until Saba's is ready ----
-int classify(const float pixels[784]) { return 7; }
 
 int main() {
     InitWindow(700, 440, "Digit Recognizer");
@@ -29,6 +28,12 @@ int main() {
     float pixels[784] = { 0 };
     Vector2 prev = { 0, 0 };
     bool wasDrawing = false;
+
+    std::vector<Sample> train;
+    if (!loadMnist("../data/train-images.idx3-ubyte",
+        "../data/train-labels.idx1-ubyte", train)) {
+        TraceLog(LOG_ERROR, "MNIST not loaded, check the data folder and file names");
+    }
 
     while (!WindowShouldClose()) {
         Vector2 m = GetMousePosition();
@@ -68,19 +73,24 @@ int main() {
             ImageFlipVertical(&img);
             ImageFormat(&img, PIXELFORMAT_UNCOMPRESSED_R8G8B8A8);
 
-            if (preprocess(img, pixels)) {
-                result = classify(pixels);
+            if (!train.empty() && preprocess(img, pixels)) {
+                result = classify(pixels, train);
             }
             else {
-                result = -1;   // empty canvas
+                result = -1;
             }
             UnloadImage(img);
             state = SHOWING_RESULT;
         }
 
         if (state == SHOWING_RESULT) {
-            DrawText("I think it is:", 360, 70, 24, DARKGRAY);
-            DrawText(TextFormat("%d", result), 400, 100, 80, MAROON);
+            if (result < 0) {
+                DrawText("Draw a digit first!", 360, 80, 24, MAROON);
+            }
+            else {
+                DrawText("I think it is:", 360, 70, 24, DARKGRAY);
+                DrawText(TextFormat("%d", result), 400, 100, 80, MAROON);
+            }
 
             DrawText("What the computer sees (28x28):", 360, 195, 16, DARKGRAY);
             for (int row = 0; row < 28; row++) {
