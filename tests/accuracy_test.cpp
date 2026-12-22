@@ -23,7 +23,7 @@ int main(){
 	std::cout << "same: " << distance(train[0], train[0]) << "\n";
 	std::cout << "different: " << distance(train[0], train[1]) << "\n";
 	
-	double acc = testAccuracy(test, train, 1000);
+	double acc = testAccuracy(test, train, 10);
 	std::cout << "accuracy: " << acc * 100 << "%\n";
 	
 	float drawing[784];

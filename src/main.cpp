@@ -48,8 +48,8 @@ int main() {
         if (state == DRAWING && IsMouseButtonDown(MOUSE_BUTTON_LEFT)
             && CheckCollisionPointRec(m, canvasArea)) {
             BeginTextureMode(canvas);
-            if (wasDrawing) DrawLineEx(prev, local, 20, WHITE);
-            DrawCircleV(local, 10, WHITE);
+            if (wasDrawing) DrawLineEx(prev, local, 24, WHITE);
+            DrawCircleV(local, 12, WHITE);
             EndTextureMode();
             prev = local;
             wasDrawing = true;

@@ -1,4 +1,5 @@
 #include "classifier.h"
+#include <iostream>
 
 int distance(const Sample& a, const Sample& b){
 	int total = 0;
@@ -58,6 +59,15 @@ int classifyKnn3(const Sample& x, const std::vector <Sample>& train){
 			winner = digit;	
 		}
 	}
+	
+	int ink = 0;
+	for (int i = 0; i < 784; i++) {
+		ink += x.pixels[i];
+	}
+	std::cout << "ink: " << ink
+	          << "  nearest: " << best_label[0] << " (" << best_distance[0] << ")"
+	          << ", " << best_label[1] << " (" << best_distance[1] << ")"
+	          << ", " << best_label[2] << " (" << best_distance[2] << ")\n";
 	
 	return winner;
 }
