@@ -1,3 +1,7 @@
 data/
 *.exe
 *.o
+.vs/
+x64/
+packages/
+*.user
