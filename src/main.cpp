@@ -30,8 +30,13 @@ int main() {
     bool wasDrawing = false;
 
     std::vector<Sample> train;
-    if (!loadMnist("../data/train-images.idx3-ubyte",
-        "../data/train-labels.idx1-ubyte", train)) {
+    bool trainLoaded = loadMnist("data/train-images.idx3-ubyte",
+                                 "data/train-labels.idx1-ubyte", train);
+    if (!trainLoaded) {
+        trainLoaded = loadMnist("../data/train-images.idx3-ubyte",
+                                "../data/train-labels.idx1-ubyte", train);
+    }
+    if (!trainLoaded) {
         TraceLog(LOG_ERROR, "MNIST not loaded, check the data folder and file names");
     }
 
